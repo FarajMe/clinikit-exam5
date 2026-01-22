@@ -1,4 +1,3 @@
-// frontend/src/pages/AvailabilityPage.jsx
 import { useState, useEffect, useNavigate } from "react";
 import { api } from "../services/api";
 
@@ -11,13 +10,11 @@ export default function AvailabilityPage() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  // Set default date to today (YYYY-MM-DD)
   useEffect(() => {
     const today = new Date().toISOString().split("T")[0];
     setSelectedDate(today);
   }, []);
 
-  // Fetch doctors on mount
   useEffect(() => {
     const fetchDoctors = async () => {
       try {
@@ -34,7 +31,6 @@ export default function AvailabilityPage() {
     fetchDoctors();
   }, []);
 
-  // Fetch availability when doctor or date changes
   useEffect(() => {
     if (!selectedDoctorId || !selectedDate) return;
 

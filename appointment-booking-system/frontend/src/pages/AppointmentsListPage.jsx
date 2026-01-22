@@ -1,4 +1,3 @@
-// frontend/src/pages/AppointmentsListPage.jsx
 import { useState, useEffect } from 'react';
 import { api } from '../services/api';
 
@@ -13,13 +12,11 @@ export default function AppointmentsListPage() {
   const [cancelingId, setCancelingId] = useState(null);
   const [showConfirm, setShowConfirm] = useState(null);
 
-  // Set default date to today
   useEffect(() => {
     const today = new Date().toISOString().split('T')[0];
     setFilterDate(today);
   }, []);
 
-  // Fetch reference data
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -39,7 +36,6 @@ export default function AppointmentsListPage() {
     fetchData();
   }, []);
 
-  // Fetch appointments when filters change
   useEffect(() => {
     if (!filterDoctorId || !filterDate) return;
 
@@ -66,7 +62,6 @@ export default function AppointmentsListPage() {
     setCancelingId(appointmentId);
     try {
       await api.post(`/appointments/${appointmentId}/cancel`);
-      // Refresh list
       const params = { doctorId: filterDoctorId, date: filterDate };
       const response = await api.get('/appointments', { params });
       setAppointments(response.data);
@@ -79,7 +74,6 @@ export default function AppointmentsListPage() {
     }
   };
 
-  // Helper to get names
   const getDoctorName = (id) => doctors.find(d => d.id == id)?.name || 'Unknown';
   const getPatientName = (id) => patients.find(p => p.id == id)?.name || 'Unknown';
 

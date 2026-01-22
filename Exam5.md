@@ -101,14 +101,12 @@ Implement a clean separation of concerns:
 
 **Routes Layer** (`src/routes/`):
 ```javascript
-// src/routes/appointments.routes.js
 router.post('/appointments', appointmentController.book);
 router.get('/availability', appointmentController.getAvailability);
 ```
 
 **Controllers Layer** (`src/controllers/`):
 ```javascript
-// src/controllers/appointment.controller.js
 exports.book = async (req, res, next) => {
   try {
     const booking = await appointmentService.bookAppointment(req.body);
@@ -121,18 +119,13 @@ exports.book = async (req, res, next) => {
 
 **Services Layer** (`src/services/`):
 ```javascript
-// src/services/appointment.service.js
 exports.bookAppointment = async ({ doctorId, patientId, startTime, endTime }) => {
-  // Transaction logic
-  // Overlap checking
-  // Business rules
   return await appointmentModel.create(...);
 };
 ```
 
 **Models/Data Access Layer** (`src/models/`):
 ```javascript
-// src/models/appointment.model.js
 exports.findOverlapping = async (client, doctorId, startTime, endTime) => {
   return await client.query(/* SQL */);
 };

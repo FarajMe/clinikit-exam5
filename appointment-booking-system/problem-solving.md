@@ -70,15 +70,12 @@ PostgreSQL’s `EXCLUDE` constraint uses **operator classes** to enforce that no
 Example implementation:
 
 ```sql
--- Add a TSRANGE column for time slots
 ALTER TABLE appointments 
 ADD COLUMN slot TSRANGE;
 
--- Populate it from start_time/end_time
 UPDATE appointments 
 SET slot = TSRANGE(start_time, end_time);
 
--- Create exclusion constraint
 ALTER TABLE appointments
 ADD CONSTRAINT no_overlapping_appointments
 EXCLUDE USING GIST (

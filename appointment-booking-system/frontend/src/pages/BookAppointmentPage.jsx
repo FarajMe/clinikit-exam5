@@ -1,4 +1,3 @@
-// frontend/src/pages/BookAppointmentPage.jsx
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { api } from '../services/api';
@@ -13,14 +12,12 @@ export default function BookAppointmentPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
 
-  // Extract booking info from URL search params
   const urlParams = new URLSearchParams(location.search);
   const doctorId = urlParams.get('doctorId');
   const date = urlParams.get('date');
   const startTime = urlParams.get('start');
   const endTime = urlParams.get('end');
 
-  // Validate required params
   useEffect(() => {
     if (!doctorId || !date || !startTime || !endTime) {
       navigate('/');
@@ -28,7 +25,6 @@ export default function BookAppointmentPage() {
     }
   }, [doctorId, date, startTime, endTime, navigate]);
 
-  // Fetch patients on mount
   useEffect(() => {
     const fetchPatients = async () => {
       try {
@@ -57,7 +53,6 @@ export default function BookAppointmentPage() {
     setSuccess(false);
 
     try {
-      // Combine date + time into ISO string (UTC assumed)
       const startDateTime = `${date}T${startTime}:00Z`;
       const endDateTime = `${date}T${endTime}:00Z`;
 
@@ -81,7 +76,6 @@ export default function BookAppointmentPage() {
     }
   };
 
-  // Find doctor name for display (optional enhancement)
   const [doctorName, setDoctorName] = useState('');
   useEffect(() => {
     if (doctorId) {
@@ -93,7 +87,7 @@ export default function BookAppointmentPage() {
   }, [doctorId]);
 
   if (!doctorId || !date || !startTime || !endTime) {
-    return null; // Redirect already handled
+    return null;
   }
 
   return (

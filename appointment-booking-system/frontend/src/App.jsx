@@ -1,4 +1,3 @@
-// frontend/src/App.jsx
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import AvailabilityPage from './pages/AvailabilityPage';
 import BookAppointmentPage from './pages/BookAppointmentPage';
